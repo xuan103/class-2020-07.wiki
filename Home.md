@@ -1,6 +1,14 @@
 Welcome to the wiki!
 
+* * *
+
+* * *
+
+* 遠端連線
+
 ssh bigred@118.163.47.126 -p 22163
+
+密碼：liK7wroV
 
 * 建立 Linux 使用著
 
@@ -16,21 +24,21 @@ ssh bigred@118.163.47.126 -p 22163
 
 * 建立 協同作業 目錄
 
-`nano kong.conf`
+輸入：`nano kong.conf`
 
     export PROJECT_NAME="Kong"
     export PROJECT_USER_NAME="k101 k102 k103"
     export PROJECT_DIR="/kong"
 
 
-`echo ‘export PROJECT_NAME="Kong"`
+輸入：`echo ‘export PROJECT_NAME="Kong"`
 
     export PROJECT_USER_NAME="k101 k102 k103"
     export PROJECT_DIR="/kong"’ > kong.conf
 
 * 建立專案
 
-`nano my0413.1.sh`
+輸入：`nano my0413.1.sh`
 
     #!/bin/bash
     [ "$USER" != "root" ] && echo "need root to run" && exit 1
@@ -41,19 +49,19 @@ ssh bigred@118.163.47.126 -p 22163
 
 * 給予執行權限
 
-`sudo chmod +x my0413.1.sh`
+輸入：`sudo chmod +x my0413.1.sh`
 
-`./my0413.1.sh`
+輸入：`./my0413.1.sh` <br />
 need root to run
 
-`sudo ./my0413.1.sh`
+輸入：`sudo ./my0413.1.sh` <br />
 /kong
 
-練習：請修改 my0413.1.sh, 顯示 Kong 專案名稱及成員名字 
+* 練習：請修改 my0413.1.sh, 顯示 Kong 專案名稱及成員名字 
 
-`sudo ./my0413.1.sh`
-Project Name : Kong
-Project User : k101 k102 k103
+輸入：`sudo ./my0413.1.sh` <br />
+Project Name : Kong <br />
+Project User : k101 k102 k103 <br />
 
     #!/bin/bash
 
@@ -86,9 +94,9 @@ Project User : k101 k102 k103
     exit 0
 
 * `in` $PROJECT_USER_NAME : 執行 `PROJECT_USER_NAME` 
-* `un` `$un` : 建立的使用著。
+* `un`, `$un` : 建立的使用著。
 * `&>/dev/null` : 將程式結果不顯示於畫面。
-* `   ([ $? != 0 ] && useradd -m -s /bin/bash $un && "$un created") || echo "$un existed"`
+* `([ $? != 0 ] && useradd -m -s /bin/bash $un && "$un created") || echo "$un existed"`
 
 
 
