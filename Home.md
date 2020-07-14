@@ -52,10 +52,10 @@ ssh bigred@118.163.47.126 -p 22163
 輸入：`sudo chmod +x my0413.1.sh`
 
 輸入：`./my0413.1.sh` <br />
-need root to run
+need root to run  <br />
 
 輸入：`sudo ./my0413.1.sh` <br />
-/kong
+/kong  <br />
 
 * 練習：請修改 my0413.1.sh, 顯示 Kong 專案名稱及成員名字 
 
