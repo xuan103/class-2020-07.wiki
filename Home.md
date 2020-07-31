@@ -125,3 +125,11 @@ b
 * echo $2 顯示第二個參數
 
 * `[ $# !=2 ] && echo "bye" && exit 99`
+
+
+
+PuTTYge
+https://www.puttygen.com/
+
+Linux上的Puttygen-SSH密鑰生成器:
+https://www.ssh.com/ssh/putty/linux/puttygen
