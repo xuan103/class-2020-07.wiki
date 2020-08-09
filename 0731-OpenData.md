@@ -43,4 +43,4 @@ $ cat /tmp/drugstore.csv | grep '臺北市'
 
 
 
-echo '<head><meta charset="utf-8"></he'[ad><h1>莊怡萱</h1>' > ~/www/index.html
+`echo '<head><meta charset="utf-8"></he'[ad><h1>xuan</h1>' > ~/www/index.html`
