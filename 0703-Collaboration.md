@@ -2,8 +2,6 @@ Welcome to the wiki!
 
 * * *
 
-* * *
-
 * 遠端連線
 
 ssh bigred@118.163.47.126 -p 22163
