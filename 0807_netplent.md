@@ -5,11 +5,7 @@ Welcome to the wiki!
 
 *   [linux kernel 改裝](#kernel)
 
-*   [1. 取得套件檔案清單](#org)
-
-*   [2. 更新套件](#two)
-
-*   [3. 清除更新安裝檔案](#three)
+*   [參考文件](#references)
 
 * * *
 
