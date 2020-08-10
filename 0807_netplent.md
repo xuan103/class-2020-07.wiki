@@ -50,5 +50,5 @@ Welcome to the wiki!
 
 - https://linux.org/
 
-
+- 圖檔：https://docs.google.com/presentation/d/16rGiV_Diac2uGvBMMJENHbYvD8uc4rhCT8u5Q23qp5U/edit?usp=sharing
 
