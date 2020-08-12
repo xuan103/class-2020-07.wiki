@@ -6,96 +6,123 @@ Welcome to the wiki !
 * * *
 ## 目錄
 
-*   [介紹](#docker)
-    *   [概述](#overview)
+*   [安裝必要套件](#install)
 
-*   [方法](#method)
-    *   [安裝 docker](#install)
-        *   [1. 編輯文件](#Community)
-        *   [2. 更新套件並安裝](#update)
-        *   [3. 啟動守護程序](#start)
-        *   [4. 查看版本](#check)
+*   [使用 WPA_Supplicant 設定 Wifi](#set)
 
-    *   [運行 docker](#run)
+*   [測試連線 Wifi](#test)
+
+*   [使用 Systemd 設定開機自動連線 Wifi](#use)
        
 *   [參考文件](#references)
 
 * * *
 
-<h1 id="docker">介紹</h1> 
+<h2 id="install">安裝必要套件</h2>
 
-<h2 id="overview">概述</h2> 
+* 更新套件
 
-Docker 是開放原始碼專案，將應用程式自動化部署為可攜式且可自足的容器，在雲端或內部部署上執行。 Docker 也是一家升級及發展這項技術的公司，並且與雲端、Linux 和 Windows 廠商 (包括 Microsoft) 合作。<br /> <br />
+`sudo apt update`
 
-<h1 id="method">方法</h1> 
+* 下載
 
-<h2 id="install">安裝 docker</h2>
+`sudo apt install wpasupplicant`
 
-* 以下將使用虛擬機安裝 docker。
 
-* 參考 : https://wiki.alpinelinux.org/wiki/Docker
+<h2 id="set">使用 WPA_Supplicant 設定 Wifi</h3>
 
-<h3 id="Community">1. 編輯文件</h3>
+使用 wpa_supplicant 設定 Wifi 連線
 
-Docker 軟件包位於 'Community' 存儲庫中，如果 apk 添加因約束無法滿足而失敗，則需要編輯 `/etc/apk/repositories` 文件以添加（或取消註釋）如下行：
+ `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`
 
-輸入： `nano /etc/apk/repositories` <br />
+    ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 
-並添加：
+    update_config=1
 
-    http://dl-cdn.alpinelinux.org/alpine/edge/main
-    http://dl-cdn.alpinelinux .org/alpine/edge/community
- 
+    ap_scan=1
+
+    fast_reauth=1
+
+    country=TW
+
+
+    network={
+        ssid="輸入 Wifi 名稱" 
+        psk="輸入 Wifi 密碼"
+    }
+
 ![nanoadd](https://github.com/xuan103/alpine_install/blob/master/3-1-nanoadd.png)
 
-* 添加完畢後 `ctrl + o` 儲存並 `ctrl + x` 離開。
 
-<h3 id="update">2. 更新套件並安裝</h3>
+<h3 id="test">測試連線 Wifi</h3>
 
-![update](https://github.com/xuan103/alpine_install/blob/master/3-2-update.png)
+檢查無線網路卡名稱
 
-![adddocker](https://github.com/xuan103/alpine_install/blob/master/3-3-adddocker.png)
+`ifconfig -a` <br />
 
-輸入1： `apk update` <br />
+`wlx74da383bec56`: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
 
-輸入2： `apk add docker` <br />
+    ether 74:da:38:3b:ec:56  txqueuelen 1000  (Ethernet)
+    RX packets 0  bytes 0 (0.0 B)
+    RX errors 0  dropped 0  overruns 0  frame 0
+    TX packets 0  bytes 0 (0.0 B)
+    TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
-* `apk update` 用來取得遠端更新伺服器的套件檔案清單。
+`wlx74da383bec56`為無線網卡名稱
 
-* `apk add ` 為 alpine 安裝指令。
+使用設定檔測試無線網卡連線 Wifi (綠色部分請改為無線網卡名稱)
 
-<h3 id="start">3. 啟動守護程序</h3>
+`sudo wpa_supplicant -u -s -c /etc/wpa_supplicant/wpa_supplicant.conf -i wlx74da383bec56`
 
-* 要在啟動時啟動 Docker 守護程序
+`sudo dhclient wlx74da383bec56`
 
-![start1](https://github.com/xuan103/alpine_install/blob/master/3-4-start1.png)
+`ifconfig –a`
 
-輸入： `rc-update add docker boot` <br />
 
-* 手動啟動 Docker 守護程序
+<h3 id="use">使用 Systemd 設定開機自動連線 Wifi</h3>
 
-![start2](https://github.com/xuan103/alpine_install/blob/master/3-5-start2.png)
+* `sudo nano /etc/systemd/system/wpa_supplicant.service`
 
-輸入： `service docker start` <br />
+    [Unit]
+    Description=WPA supplicant
+    Before=network.target
+    After=dbus.service
+    Wants=network.target
+    IgnoreOnIsolate=true
+    
+    
+    [Service]
+    Type=dbus
+    BusName=fi.w1.wpa_supplicant1
+    ExecStart=/sbin/wpa_supplicant -u -s -c /etc/wpa_supplicant/wpa_supplicant.conf -i  wlx74da383bec56
+    
+    
+    [Install]
+    
+    WantedBy=multi-user.target  
+    Alias=dbus-fi.w1.wpa_supplicant1.service
 
-<h3 id="check">4. 查看版本</h3>
 
-輸入： `docker -v` <br />
+* `sudo nano /etc/systemd/system/dhclient.service `
 
-![version](https://github.com/xuan103/alpine_install/blob/master/3-6-version.png)
 
-* `-v` 表示 version 版本。
+    [Unit]
+    Description= DHCP Client
+    Before=network.target
+    After=wpa_supplicant.service
 
-<h2 id="run">運行 docker</h2>
+    [Service]
+    Type=simple
+    ExecStart=/sbin/dhclient wlx74da383bec56
 
-* 簡單的範例：
+    [Install]
+    WantedBy=multi-user.target
 
-輸入： `docker run busybox echo "hello world"` <br />
 
-![hello](https://github.com/xuan103/alpine_install/blob/master/3-7-hello.png)
+`sudo systemctl enable dhclient.service`
 
-* 詳細執行 docker 請參考：https://joshhu.gitbooks.io/dockercommands/content/Containers/DockerRun.html
+`sudo reboot`
+
 
 <h2 id="references">參考文件</h2>
 
