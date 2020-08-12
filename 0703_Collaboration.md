@@ -124,10 +124,18 @@ b
 
 * `[ $# !=2 ] && echo "bye" && exit 99`
 
+設定 SSH 使用環境
 
+* 產生SSH公私鑰
+
+`ssh-keygen -t rsa -P ''` 
+
+* 複製公鑰至各台電腦
+
+`ssh-copy-id Name@Hosts`
 
 PuTTYge
-https://www.puttygen.com/
+- https://www.puttygen.com/
 
-Linux上的Puttygen-SSH密鑰生成器:
-https://www.ssh.com/ssh/putty/linux/puttygen
+Linux 上的 Puttygen-SSH 密鑰生成器:
+- https://www.ssh.com/ssh/putty/linux/puttygen
