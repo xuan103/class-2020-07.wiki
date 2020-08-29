@@ -60,16 +60,31 @@ PING wka01 (192.168.51.20) 56(84) bytes of data.
 
 #!/bin/bash
 
+#!/bin/bash
+
 for x in mas01 wka01 wka02 wka03 wka04 ds01
 
 do
- ssh #x free -mh
+ ssh $x free -mh
 done
 
 `chmod +x cnt/bin/sysinfo`
 
 
+9
+`nano cnt/bin/sysprep`
 
+#!/bin/bash
+
+for x in mas01 wka01 wka02 wka03 wka04 ds01
+
+do
+ ssh $x sudo apt-get update
+ ssh $x sudo apt-get upgrade -y
+ ssh $x sudo apt-get install openjdk-8-jdk
+done
+
+`chmod +x cnt/bin/sysprep`
 
 
 
