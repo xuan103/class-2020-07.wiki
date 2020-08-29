@@ -7,16 +7,19 @@ mkdir -p ~/cnt/bin
 nano .bashrc
 
 在最後方打上 `export PATH=/home/bigred/cnt/bin:$PATH`
-PATH 環境變數
+
+PATH 為環境變數
 
 3
 exit
+
 須離開重新登入才會生效
 
 4
 env
 
 _=/usr/bin/env
+
 看到此行表示成功
 
 5
