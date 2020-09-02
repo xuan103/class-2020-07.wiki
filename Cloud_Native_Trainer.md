@@ -1,0 +1,141 @@
+Welcome to the wiki !
+
+* Cloud_Native_Trainer
+
+![Cloud_Native_Trainer](https://github.com/xuan103/class-2020-07/blob/master/Cloud_Native_Trainer.png)
+
+以下為步驟：
+
+1. $ `mkdir -p ~/cnt/bin`
+
+   * bin 里放要執行的程式
+
+ <br />
+
+2. $ `nano .bashrc`
+
+在最後方加上 `export PATH=/home/bigred/cnt/bin:$PATH`
+
+   * PATH 為環境變數
+
+ <br />
+
+3. $ `exit`
+ 
+須離開重新登入才會生效
+
+ <br />
+
+4. $ `env`
+
+    
+    _=/usr/bin/env
+    
+
+ * 看到此行表示成功
+
+ <br />
+
+5. $ `sudo nano /etc/hosts`
+
+(增加前原檔案里的資料須全部清除)
+    
+    127.0.0.1 localhost
+    192.168.40.254 gw 
+    192.168.40.10 mas01
+    192.168.40.20 wka01 
+    192.168.40.21 wka02 
+    192.168.40.22 wka03 
+    192.168.40.23 wka04 
+    192.168.40.30 ds01
+    
+<br />
+
+6. 剛剛建立的檔案透過 ssh 複製到其他使用著 
+
+$ `scp /etc/hosts mas01:~`
+
+$ `scp /etc/hosts wka01:~` 
+
+<br />
+
+7. 使用 ssh 遠端時可直接用帳號登入
+
+$ `ssh mas01 sudo cp hosts /etc/hosts`
+
+$ `ssh blue@mas03`
+
+$ `sudo nano /etc/group`
+
+$ `sudo:x:27:blue,bigred`
+
+$ `sudo nano /etc/sudoers`
+
+%sudo   ALL=(ALL:ALL) NOPASSWD:ALL
+
+ <br />
+
+* 驗證：
+
+bigred@gw:~$ `ssh mas01 sudo cat /etc/shadow`
+
+blue@WKA03:~$ `ping wka01`
+    
+    PING wka01 (192.168.51.20) 56(84) bytes of data.
+    64 bytes from wka01 (192.168.51.20): icmp_seq=1 ttl=64 time=0.458 ms
+    64 bytes from wka01 (192.168.51.20): icmp_seq=2 ttl=64 time=0.234 ms
+    
+ <br />
+ 
+8. 寫程式使其可看到其他電腦硬體規格
+
+$ `nano cnt/bin/sysinfo`
+
+    #!/bin/bash
+    
+    for x in mas01 wka01 wka02 wka03 wka04 ds01
+    
+    do
+     ssh $x free -mh
+    done
+
+* 給予權限 `chmod +x cnt/bin/sysinfo`
+
+ <br />
+
+9. 寫程式利用遠端控制達到所要需求
+
+$ `nano cnt/bin/sysprep`
+    
+    #!/bin/bash
+    
+    for x in mas01 wka01 wka02 wka03 wka04 ds01
+    
+    do
+     ssh $x sudo apt-get update
+     ssh $x sudo apt-get upgrade -y
+     ssh $x sudo apt-get install openjdk-8-jdk
+     ssh $x sudo useradd -m -s /bin/bash rbean
+     ssh $x "echo 'rbean:rbean' | sudo chpasswd"
+     ssh $x sudo useradd -m -s /bin/bash gbean
+     ssh $x "echo 'gbean:gbean' | sudo chpasswd"
+    done
+
+* 需求：
+
+1. 取得最新套件清單
+
+2. 系統更新至最新
+
+3. 安裝 openjdk8
+
+4. 產生帳號 rbean gbean
+    
+* 給予權限 `chmod +x cnt/bin/sysprep`
+
+
+
+
+
+
+
