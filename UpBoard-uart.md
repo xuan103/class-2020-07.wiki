@@ -1,17 +1,21 @@
-# This is the network config written by 'subiquity'
-network:
-  ethernets:
-    enp1s0:
-      addresses:
-      - 192.168.0.40/24
-      gateway4: 192.168.0.1                                               
-      nameservers:
-        addresses:
-        - 8.8.8.8
-    wlx7cdd90ea4126:
-      dhcp4: yes
-  version: 2
+* 網路設置
 
+$ `sudo nano /etc/netplan/00-installer-config.yaml`
+    
+    # This is the network config written by 'subiquity'
+    network:
+      ethernets:
+        enp1s0:
+          addresses:
+          - 192.168.0.40/24
+          gateway4: 192.168.0.1                                               
+          nameservers:
+            addresses:
+            - 8.8.8.8
+        wlx7cdd90ea4126:
+          dhcp4: yes
+      version: 2
+    
 # Ubuntu Server Kernel 改裝
 
 - 檢查目前 Ubuntu Server Kernel
