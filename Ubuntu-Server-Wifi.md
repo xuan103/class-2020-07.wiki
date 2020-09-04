@@ -106,6 +106,7 @@ Welcome to the wiki !
 
 * `sudo nano /etc/systemd/system/wpa_supplicant.service`
 
+![wpa_supplicant](https://github.com/xuan103/class-2020-07/blob/master/wpa_supplicant.png)
     
     [Unit]
     Description=WPA supplicant
@@ -113,39 +114,35 @@ Welcome to the wiki !
     After=dbus.service
     Wants=network.target
     IgnoreOnIsolate=true
-    
-    
+
     [Service]
     Type=dbus
     BusName=fi.w1.wpa_supplicant1
     ExecStart=/sbin/wpa_supplicant -u -s -c /etc/wpa_supplicant/wpa_supplicant.conf -i  wlx7cdd90ea4126
-    
-    
+
     [Install]
-    
     WantedBy=multi-user.target  
     Alias=dbus-fi.w1.wpa_supplicant1.service
     
+* `sudo nano /etc/systemd/system/dhclient.service`
 
-* `sudo nano /etc/systemd/system/dhclient.service `
-
+![dhclient-service](https://github.com/xuan103/class-2020-07/blob/master/dhclient-service.png)
     
     [Unit]
     Description= DHCP Client
     Before=network.target
     After=wpa_supplicant.service
-    
+
     [Service]
     Type=simple
     ExecStart=/sbin/dhclient wlx7cdd90ea4126
-    
+
     [Install]
     WantedBy=multi-user.target
     
+* `sudo systemctl enable dhclient.service`
 
-`sudo systemctl enable dhclient.service`
-
-`sudo reboot`
+* `sudo reboot`
 
 
 <h2 id="references">參考文件</h2>
