@@ -24,7 +24,7 @@ Welcome to the wiki !
 
 `sudo apt update`
 
-* 下載
+* 下載 wpasupplicant 套件
 
 `sudo apt install wpasupplicant`
 
@@ -60,7 +60,7 @@ Welcome to the wiki !
 
 `ifconfig -a` <br />
 
-`wlx74da383bec56`: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+`wlx7cdd90ea4126`: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
 
     ether 74:da:38:3b:ec:56  txqueuelen 1000  (Ethernet)
     RX packets 0  bytes 0 (0.0 B)
@@ -68,13 +68,36 @@ Welcome to the wiki !
     TX packets 0  bytes 0 (0.0 B)
     TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
-`wlx74da383bec56`為無線網卡名稱
+`wlx7cdd90ea4126`為無線網卡名稱
 
-使用設定檔測試無線網卡連線 Wifi (綠色部分請改為無線網卡名稱)
+將原來讀取 wpa_supplicant.conf 的程序 wpa_supplicant 殺掉
 
-`sudo wpa_supplicant -u -s -c /etc/wpa_supplicant/wpa_supplicant.conf -i wlx74da383bec56`
+`sudo kill -9 $(ps -ef | grep wpa | awk '{print $2}')`
 
-`sudo dhclient wlx74da383bec56`
+重新執行 wpa_supplicant，並讀取 wpa_supplicant.conf 設定
+
+`sudo wpa_supplicant -B -i wlx7cdd90ea4126 -c /etc/wpa_supplicant/wpa_supplicant.conf`
+
+若回傳以下訊息，請忽略掉
+    
+    rfkill: Cannot open RFKILL control device
+    ioctl[SIOCSIWAP]: Operation not permitted
+    ioctl[SIOCSIWENCODEEXT]: Invalid argument
+    ioctl[SIOCSIWENCODEEXT]: Invalid argument
+    
+使用設定檔測試無線網卡連線 Wifi (亂碼部分請改為無線網卡名稱)
+
+`sudo wpa_supplicant -u -s -c /etc/wpa_supplicant/wpa_supplicant.conf -i wlx7cdd90ea4126`
+
+執行 DHCP 用戶端，取得 IP
+
+`sudo dhclient `
+
+若回傳以下訊息，請忽略掉
+    
+    RTNETLINK answers: File exists
+    
+查尋 IP 位址
 
 `ifconfig –a`
 
@@ -94,7 +117,7 @@ Welcome to the wiki !
     [Service]
     Type=dbus
     BusName=fi.w1.wpa_supplicant1
-    ExecStart=/sbin/wpa_supplicant -u -s -c /etc/wpa_supplicant/wpa_supplicant.conf -i  wlx74da383bec56
+    ExecStart=/sbin/wpa_supplicant -u -s -c /etc/wpa_supplicant/wpa_supplicant.conf -i  wlx7cdd90ea4126
     
     
     [Install]
@@ -113,7 +136,7 @@ Welcome to the wiki !
 
     [Service]
     Type=simple
-    ExecStart=/sbin/dhclient wlx74da383bec56
+    ExecStart=/sbin/dhclient wlx7cdd90ea4126
 
     [Install]
     WantedBy=multi-user.target
@@ -128,6 +151,6 @@ Welcome to the wiki !
 
 - https://www.linuxbabe.com/ubuntu/connect-to-wi-fi-from-terminal-on-ubuntu-18-04-19-04-with-wpa-supplicant
 
-- 
+- https://www.raspberrypi.com.tw/2152/setting-up-wifi-with-the-command-line/?fbclid=IwAR2LIhAu3u4F9Ypud0iD9nUhWU2_UL9ng9-6lTSpL8Bct2XuJe3m9MaMN3U
 
 - 
