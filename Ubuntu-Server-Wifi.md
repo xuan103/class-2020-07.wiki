@@ -106,6 +106,7 @@ Welcome to the wiki !
 
 * `sudo nano /etc/systemd/system/wpa_supplicant.service`
 
+    
     [Unit]
     Description=WPA supplicant
     Before=network.target
@@ -124,23 +125,23 @@ Welcome to the wiki !
     
     WantedBy=multi-user.target  
     Alias=dbus-fi.w1.wpa_supplicant1.service
-
+    
 
 * `sudo nano /etc/systemd/system/dhclient.service `
 
-
+    
     [Unit]
     Description= DHCP Client
     Before=network.target
     After=wpa_supplicant.service
-
+    
     [Service]
     Type=simple
     ExecStart=/sbin/dhclient wlx7cdd90ea4126
-
+    
     [Install]
     WantedBy=multi-user.target
-
+    
 
 `sudo systemctl enable dhclient.service`
 
