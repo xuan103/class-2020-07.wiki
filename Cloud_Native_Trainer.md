@@ -135,7 +135,8 @@ $ `nano cnt/bin/sysprep`
 
 
 
+<h2 id="references">參考文件</h2>
 
-
+- 圖檔：https://docs.google.com/presentation/d/1O0aUcHZ_XMVvrpjSu_J9LpLGcao816rHV6cp1f6QxdQ/edit?usp=sharing
 
 
