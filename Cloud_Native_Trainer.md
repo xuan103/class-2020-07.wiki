@@ -66,9 +66,9 @@ $ `ssh mas01 sudo cp hosts /etc/hosts`
 $ `ssh blue@mas03`
 
 $ `sudo nano /etc/group`
-
-$ `sudo:x:27:blue,bigred`
-
+    
+    sudo:x:27:blue,bigred
+    
 $ `sudo nano /etc/sudoers`
 
 %sudo   ALL=(ALL:ALL) NOPASSWD:ALL
