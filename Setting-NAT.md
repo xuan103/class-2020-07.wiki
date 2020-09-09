@@ -1,4 +1,4 @@
-# NET
+# NAT
 
 `sudo nano /etc/netplan/00-installer-config.yaml`
 
@@ -43,7 +43,7 @@ gw@gw:~$ `sysctl net.ipv4.ip_forward`
     ipv6 -- yes
     
 
-# DNET
+# DNAT
 
 `sudo iptables -t nat -A PREROUTING -p tcp --dport 2210 -j DNAT --to-destination 192.168.40.10:22`
 
