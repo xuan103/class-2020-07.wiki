@@ -23,9 +23,9 @@ $ `sudo apt-get install dnsmasq`
 $ `sudo nano /etc/dnsmasq.conf`
 
 If you want to enable DNSSEC validation and caching, uncomment
-
-#dnssec
-
+    
+    #dnssec
+    
 Make any other changes you see relevant and restart dnsmasq when done:
 
 $ `sudo systemctl restart dnsmasq`
