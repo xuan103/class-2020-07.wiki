@@ -57,11 +57,31 @@ $ `scp /etc/hosts mas01:~`
 
 $ `scp /etc/hosts wka01:~` 
 
+$ `scp /etc/hosts wka02:~`
+
+$ `scp /etc/hosts wka03:~`
+
+$ `scp /etc/hosts wka04:~`
+
+$ `scp /etc/hosts ds01:~`
+
+將複製過去的檔案丟到 /etc/hosts
+
+$ `ssh mas01 sudo cp ~/hosts /etc/hosts`
+
+$ `ssh ds01 sudo cp ~/hosts /etc/hosts`
+
+$ `ssh wka01 sudo cp ~/hosts /etc/hosts`
+
+$ `ssh wka02 sudo cp ~/hosts /etc/hosts`
+
+$ `ssh wka03 sudo cp ~/hosts /etc/hosts`
+
+$ `ssh wka04 sudo cp ~/hosts /etc/hosts`
+
 <br />
 
 7. 使用 ssh 遠端時可直接用帳號登入
-
-$ `ssh mas01 sudo cp hosts /etc/hosts`
 
 $ `ssh blue@mas03`
 
@@ -70,11 +90,9 @@ $ `sudo nano /etc/group`
     sudo:x:27:blue,bigred
     
 $ `sudo nano /etc/sudoers`
-
-%sudo   ALL=(ALL:ALL) NOPASSWD:ALL
-
- <br />
-
+    
+    %sudo   ALL=(ALL:ALL) NOPASSWD:ALL
+    
 * 驗證：
 
 bigred@gw:~$ `ssh mas01 sudo cat /etc/shadow`
@@ -85,8 +103,6 @@ blue@WKA03:~$ `ping wka01`
     64 bytes from wka01 (192.168.51.20): icmp_seq=1 ttl=64 time=0.458 ms
     64 bytes from wka01 (192.168.51.20): icmp_seq=2 ttl=64 time=0.234 ms
     
- <br />
- 
 8. 寫程式使其可看到其他電腦硬體規格
 
 $ `nano cnt/bin/sysinfo`
@@ -96,14 +112,26 @@ $ `nano cnt/bin/sysinfo`
     for x in mas01 wka01 wka02 wka03 wka04 ds01
     
     do
-     ssh $x free -mh
+     echo $x
+     m=$(ssh $x free -mh | grep Mem:)
+     echo -n "Memory :"
+     echo $m | cut -d' ' -f2
+     cn=$(ssh $x cat /proc/cpuinfo | grep 'model name' | head -n 1 | cut -d ':' -f2 | tr -s ' ')
+     echo -n "CPU : $cn (core: "
+     cn=$(ssh $x cat /proc/cpuinfo | grep 'model name' | wc -l)
+     echo "$cn)"
+     d=$(ssh $x sudo fdisk -l | grep GiB | cut -d ':' -f2 | cut -d ',' -f1)
+     echo Disk: $d
+     u=$(ssh $x ls /home)
+     echo User: $u
+     echo "---------------------------------------------------------"
     done
-
+    
 * 給予權限 `chmod +x cnt/bin/sysinfo`
 
  <br />
 
-9. 寫程式利用遠端控制達到所要需求
+9. 寫程式利用遠端控制達到所要需求 (建置 hadoop 環境及建置紅豆與綠豆帳號) 
 
 $ `nano cnt/bin/sysprep`
     
