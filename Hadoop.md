@@ -72,7 +72,7 @@ $ `nano sysinfo`
     echo "/etc/hosts"
     cat /etc/hosts | grep -E "^[0-9]{3}"
     
-$ `nsno dt`
+$ `nano dt`
     
     #!/bin/bash
     echo -e "CDT 20.08\n"
@@ -243,6 +243,63 @@ openjdk version "1.8.0_265"
 192.168.40.23 wka04
 192.168.40.30 ds01
 
+
+`nano formathdfs.sh`
+    
+    #!/bin/bash
+    read -p "Are you sure ? (YES/NO) " ans
+    [ $ans != "YES" ] && echo "abort format HDFS" && exit 1
+    
+    ssh master rm -r nn/* &>/dev/null
+    ssh master rm -r sn/* &>/dev/null
+    
+    for n in wka01 wka02 wka03 wka04 wka05
+    do
+       nc -w 1 -z $n 22 &>/dev/null
+       [ "$?" == "0" ] && ssh $n rm -r dn/* &>/dev/null
+       echo "$n clean"
+    done
+    
+    ssh master 'hdfs namenode -format -clusterID cute' &>/dev/null
+    [ "$?" != "0" ] && echo "formathdfs failure" && exit 1
+    echo "formathdfs ok"
+    
+
+`nano starthdfs.sh`
+    
+    #!/bin/bash
+    ssh master hadoop-daemon.sh start namenode &>/dev/null
+    sleep 10; nc -w 5 -z master 8020 &>/dev/null
+    [ "$?" != 0 ] && echo "pls formathdfs first" && exit 1
+    echo "master: Name Node Started"
+    
+    ssh master hadoop-daemon.sh start secondarynamenode &>/dev/null
+    [ "$?" == "0" ] && echo "master: Secondary Name Node started"
+    
+    for n in wka01 wka02 wka03 wka04 wka05
+    do
+       nc -w 5 -z $n 22 &>/dev/null
+       if [ "$?" == "0" ]; then
+          ssh $n hadoop-daemon.sh start datanode &>/dev/null
+          [ "$?" == "0" ] && echo "$n: Data Node started"
+       fi
+    done
+    
+* HDFS 的好處：
+
+    * 處理超大文件。
+
+    * 指令退休鍵，使升級不再麻煩。
+
+    * 運行於廉價的商用機器集群上。
+
+    * 可以無限制的擴展硬碟容量。
+
+    * 擁有分散式的讀取方式。
+
+        * 當 client 端寫入達 16M 以上，Name Node 會給予三個位址寫入 (複製幾份可由 hdfs-site.xml 裡面設定)，每 128M 切成一個 Block。
+
+        * 當 client 端讀取。
 
 
 
