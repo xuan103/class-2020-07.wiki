@@ -31,3 +31,6 @@ Step 6. SSH
 
 Step 7. Cloud_Native_Trainer
 * https://github.com/xuan103/class-2020-07/wiki/Step-7.-Cloud_Native_Trainer
+
+Hadoop
+* https://github.com/xuan103/class-2020-07/wiki/Hadoop
