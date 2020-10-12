@@ -1,7 +1,7 @@
 
 Welcome to the wiki !
 
-![Wifi](https://github.com/xuan103/alpine_install/blob/master/Wifi.png)
+![wifi](https://github.com/xuan103/alpine_install/blob/master/wifi.png)
 
 * * *
 ## 目錄
