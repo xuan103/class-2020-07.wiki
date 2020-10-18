@@ -8,7 +8,7 @@ Welcome to the wiki !
 
 1. $ `mkdir -p ~/cnt/bin`
 
-   * bin 里放要執行的程式
+   * /bin 里放要執行的程式
 
  <br />
 
