@@ -3,6 +3,7 @@
 Run the following commands to disable the resolved service:
     
 $ `sudo systemctl disable systemd-resolved`
+
 $ `sudo systemctl stop systemd-resolved`
     
 Also, remove the symlinked resolv.conf file
