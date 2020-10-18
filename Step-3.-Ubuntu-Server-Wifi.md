@@ -22,7 +22,7 @@ Welcome to the wiki !
 
 * 更新套件
 
-`sudo apt update`
+`sudo apt update -y`
 
 * 下載 wpasupplicant 套件
 
