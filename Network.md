@@ -1,4 +1,4 @@
-# 網路設定
+# 網路設定(gw 設定)
 
 $ `sudo nano /etc/netplent/tab鍵`
 
