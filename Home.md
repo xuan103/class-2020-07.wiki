@@ -36,4 +36,4 @@ Hadoop
 * https://github.com/xuan103/class-2020-07/wiki/Hadoop
 
 picture
-- https://docs.google.com/presentation/d/16rGiV_Diac2uGvBMMJENHbYvD8uc4rhCT8u5Q23qp5U/edit?usp=sharing
+- https://docs.google.com/presentation/d/1lRImSeSoKqBV68Y-TpE_s_rsmElz_JbAiFWU9J16Byw/edit?usp=sharing
