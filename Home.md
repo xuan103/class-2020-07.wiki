@@ -34,3 +34,6 @@ Step 7. Cloud_Native_Trainer
 
 Hadoop
 * https://github.com/xuan103/class-2020-07/wiki/Hadoop
+
+picture
+- https://docs.google.com/presentation/d/16rGiV_Diac2uGvBMMJENHbYvD8uc4rhCT8u5Q23qp5U/edit?usp=sharing
